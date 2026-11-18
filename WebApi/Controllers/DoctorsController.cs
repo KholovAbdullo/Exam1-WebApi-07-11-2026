@@ -18,15 +18,15 @@ public class DoctorsController(IDoctorsService doctorsService) : ControllerBase
     }
 
     [HttpPut("{id:int}")]
-    public async Task<ApiResponse<bool>> UpdateDoctor(Doctors doctors)
+    public async Task<ApiResponse<bool>> UpdateDoctor(int id,Doctors doctors)
     {
-        return await doctorsService1.UpdateDoctor(doctors);
+        return await doctorsService1.UpdateDoctor(id,doctors);
     }
 
     [HttpPatch("{id:int}/deactivate")]
-    public async Task<ApiResponse<bool>> DeleteDoctor(int id)
+    public async Task<ApiResponse<bool>> DoctorPatchId(int id)
     {
-        return await doctorsService1.DeleteDoctor(id);
+        return await doctorsService1.DoctorPatchId(id);
     }
 
     [HttpGet("{id:int}")]

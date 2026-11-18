@@ -40,9 +40,21 @@ public class PatientsService(IPatientsRepository patientsRepository):IPatientsSe
         return new ApiResponse<List<Patients>>(HttpStatusCode.OK,"Patient!",res);
     }
 
-    public async Task<ApiResponse<bool>> UpdatePatient(Patients patients)
+    public async Task<ApiResponse<bool>> PatientPatchId(int id)
     {
-        var res = await patientsRepository1.AddPatient(patients);
+        var res = await patientsRepository1.PatientPatchId(id);
+        if (res != true)
+        {
+            return new ApiResponse<bool>(HttpStatusCode.NotFound, "PatientPatchid not found!",res);
+        }
+
+        return new ApiResponse<bool>(HttpStatusCode.OK, "Patient Patch id!",res);
+    }
+
+
+    public async Task<ApiResponse<bool>> UpdatePatient(int id,Patients patients)
+    {
+        var res = await patientsRepository1.UpdatePatient(id,patients);
         return res==true
         ? new ApiResponse<bool>(HttpStatusCode.OK,"Update!",res)
         : new ApiResponse<bool>(HttpStatusCode.InternalServerError,"Not update!",res);

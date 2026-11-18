@@ -1,9 +1,12 @@
+using Domain.Models;
+using Microsoft.EntityFrameworkCore;
 using Npgsql;
 
 namespace Infrastructure.Data;
 
-public class Database
+public class Database(DbContextOptions<Database> options):DbContext(options)
 {
-    private string connectionString = "Host=localhost;Port=5432;Database=Exam1;Username=postgres;Password=1234";
-    public NpgsqlConnection Connection() => new NpgsqlConnection(connectionString);
+    public DbSet<Doctors> Doctors { get; set; }
+    public DbSet<Patients> Patients { get; set; }
+    public DbSet<Rooms> Rooms { get; set; }
 }

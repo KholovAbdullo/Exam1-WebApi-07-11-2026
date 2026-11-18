@@ -39,9 +39,21 @@ public class RoomService(IRoomsRepository roomsRepository) : IRoomsService
         return new ApiResponse<List<Rooms>>(HttpStatusCode.OK,"Rooms!",res);
     }
 
-    public async Task<ApiResponse<bool>> UpdateRoom(Rooms Rooms)
+    public async Task<ApiResponse<bool>> RoomPatchId(int id)
     {
-        var res = await roomsRepository1.UpdateRoom(Rooms);
+        var res = await roomsRepository1.RoomPatchId(id);
+        if (res != true)
+        {
+            return new ApiResponse<bool>(HttpStatusCode.NotFound, "RoomRatchid not found!",res);
+        }
+
+        return new ApiResponse<bool>(HttpStatusCode.OK, "RoomPatchid!",res);
+    }
+
+
+    public async Task<ApiResponse<bool>> UpdateRoom(int id,Rooms Rooms)
+    {
+        var res = await roomsRepository1.UpdateRoom(id,Rooms);
         return res==true
         ? new ApiResponse<bool>(HttpStatusCode.OK,"Update!",res)
         : new ApiResponse<bool>(HttpStatusCode.InternalServerError,"Not Update!",res);

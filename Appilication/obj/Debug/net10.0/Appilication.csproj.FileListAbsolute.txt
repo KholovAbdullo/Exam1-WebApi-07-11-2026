@@ -13,3 +13,4 @@ C:\Users\user\Desktop\Exam1\Appilication\obj\Debug\net10.0\Appilication.dll
 C:\Users\user\Desktop\Exam1\Appilication\obj\Debug\net10.0\refint\Appilication.dll
 C:\Users\user\Desktop\Exam1\Appilication\obj\Debug\net10.0\Appilication.pdb
 C:\Users\user\Desktop\Exam1\Appilication\obj\Debug\net10.0\ref\Appilication.dll
+C:\Users\user\Desktop\Exam1\Appilication\obj\Debug\net10.0\Appilication.sourcelink.json

@@ -1,7 +1,7 @@
-using Dapper;
 using Domain.Interfaces;
 using Domain.Models;
 using Infrastructure.Data;
+using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Repository;
 
@@ -11,46 +11,64 @@ public class DoctorsRepository(Database database) : IDoctorsRepository
 
     public async Task<bool> AddDoctor(Doctors doctors)
     {
-        using var conn=database1.Connection();
-        conn.Open();
-        var query = "insert into Doctors(fullname,specialty,isactive,hiredat) values(@Fullname,@Specialty,@Isactive,@Hiredat)";
-        var res = await conn.ExecuteAsync(query,doctors);
-        return res>0; 
+        database1.Doctors.Add(doctors);
+        var res = await database1.SaveChangesAsync();
+        return res>0;
     }
 
     public async Task<bool> DeleteDoctor(int id)
     {
-        using var conn=database1.Connection();
-        conn.Open();
-        var query = "delete from Doctors where id=@id";
-        var res = await conn.ExecuteAsync(query,new {id});
-        return res>0;
+        var res = await database1.Doctors.FirstOrDefaultAsync(x=>x.Id==id);
+        if (res != null)
+        {
+            database1.Doctors.Remove(res);
+        }
+
+        var re = await database1.SaveChangesAsync();
+        return re>0;
+    }
+
+    public async Task<bool> DoctorPatchId(int id)
+    {
+        var res = await database1.Doctors.FirstOrDefaultAsync(x=>x.Id==id);
+        if (res != null)
+        {
+            res.Isactive=false;
+        }
+
+        var re = await database1.SaveChangesAsync();
+        return re>0;
     }
 
     public async Task<Doctors> GetDoctor(int id)
     {
-        using var conn=database1.Connection();
-        conn.Open();
-        var query = "select * from Doctors where id=@id";
-        var res = await conn.QuerySingleOrDefaultAsync<Doctors>(query,new{id});
-        return res!;
+        var res = await database1.Doctors.FirstOrDefaultAsync(x=>x.Id==id);
+        if (res == null)
+        {
+            return null!;
+        }
+
+        return res;
     }
 
     public async Task<List<Doctors>> GetDoctors()
     {
-        using var conn=database1.Connection();
-        conn.Open();
-        var query = await conn.QueryAsync<Doctors>("select * from Doctors");
-        return query.ToList();
+        return await database1.Doctors.ToListAsync();
     }
 
-    public async Task<bool> UpdateDoctor(Doctors doctors)
+    public async Task<bool> UpdateDoctor(int id,Doctors doctors)
     {
-        using var conn=database1.Connection();
-        conn.Open();
-        var query = "update Doctors set fullname=@Fullname,specialty=@Specialty,isactive=@Isactive,hiredat=@hiredat where id=@id";
-        var res = await conn.ExecuteAsync(query,doctors);
-        return res>0;
+        var res = await database1.Doctors.FirstOrDefaultAsync(x=>x.Id==id);
+        if (res != null)
+        {
+            res.FullName=doctors.FullName;
+            res.Hiredat=doctors.Hiredat;
+            res.Isactive=doctors.Isactive;
+            res.Specialty=doctors.Specialty;
+        }
+
+        var re = await database1.SaveChangesAsync();
+        return re>0;
     }
 
 }

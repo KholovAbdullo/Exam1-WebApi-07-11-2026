@@ -18,15 +18,15 @@ public class RoomsController(IRoomsService roomsService) : ControllerBase
     }
 
     [HttpPut("{id:int}")]
-    public async Task<ApiResponse<bool>> UpdateRoom(Rooms Rooms)
+    public async Task<ApiResponse<bool>> UpdateRoom(int id,Rooms Rooms)
     {
-        return await roomsService1.UpdateRoom(Rooms);
+        return await roomsService1.UpdateRoom(id,Rooms);
     }
 
     [HttpPatch("{id:int}/deactivate")]
-    public async Task<ApiResponse<bool>> DeleteRoom(int id)
+    public async Task<ApiResponse<bool>> RoomPatchId(int id)
     {
-        return await roomsService1.DeleteRoom(id);
+        return await roomsService1.RoomPatchId(id);
     }
 
     [HttpGet]
