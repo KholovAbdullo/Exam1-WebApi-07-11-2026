@@ -1,10 +1,14 @@
+using Appilication.DTOs.Rooms;
 using Appilication.Interfaces;
 using Appilication.Responses;
+using Application.Responses;
+using Domain.Filters;
 using Domain.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace WebApi.Controllers;
-
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 public class RoomsController(IRoomsService roomsService) : ControllerBase
@@ -30,8 +34,8 @@ public class RoomsController(IRoomsService roomsService) : ControllerBase
     }
 
     [HttpGet]
-    public async Task<ApiResponse<List<Rooms>>> GetRooms()
+    public async Task<PagedResponse<List<GetRoomDto>>> GetRooms([FromQuery]RoomsFilter filter)
     {
-        return await roomsService1.GetRooms();
+        return await roomsService1.GetRooms(filter);
     }
 }

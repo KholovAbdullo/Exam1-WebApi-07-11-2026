@@ -1,4 +1,5 @@
 using Dapper;
+using Domain.Filters;
 using Domain.Interfaces;
 using Domain.Models;
 using Infrastructure.Data;
@@ -40,9 +41,36 @@ public class RoomsRepository(Database database):IRoomsRepository
         return res;
     }
 
-    public async Task<List<Rooms>> GetRooms()
+    public async Task<(List<Rooms> rooms, int TotalCount)> GetRooms(RoomsFilter filter)
     {
-        return await database1.Rooms.ToListAsync();
+        IQueryable<Rooms> room = database1.Rooms.AsNoTracking();
+    
+        if (!string.IsNullOrWhiteSpace(filter.Name))
+        {
+            room = room.Where(x => x.Name.ToLower().Contains(filter.Name.ToLower()));
+        }
+    
+        if (filter.Isactive.HasValue)
+        {
+            room = room.Where(x => x.Isactive == filter.Isactive);
+        }
+    
+        var totalRecords = await room.CountAsync();
+    
+        var offset = ((long)filter.Page - 1) * filter.PageSize;
+    
+        if (offset > int.MaxValue)
+        {
+            return (new List<Rooms>(), totalRecords);
+        }
+    
+        var pageRooms = await room
+            .OrderBy(x => x.Id)
+            .Skip((int)offset)
+            .Take(filter.PageSize)
+            .ToListAsync();
+    
+        return (pageRooms, totalRecords);
     }
 
     public async Task<bool> RoomPatchId(int id)

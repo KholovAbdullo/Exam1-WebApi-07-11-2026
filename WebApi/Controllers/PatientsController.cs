@@ -1,10 +1,14 @@
+using Appilication.DTOs.Patients;
 using Appilication.Interfaces;
 using Appilication.Responses;
+using Application.Responses;
+using Domain.Filters;
 using Domain.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace WebApi.Controllers;
-
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 public class PatientsController(IPatientsService patientsService) : ControllerBase
@@ -36,8 +40,8 @@ public class PatientsController(IPatientsService patientsService) : ControllerBa
     }
 
     [HttpGet]
-    public async Task<ApiResponse<List<Patients>>> GetPatients()
+    public async Task<PagedResponse<List<GetPatientDto>>> GetPatients([FromQuery]PatientsFilter filter)
     {
-        return await patient.GetPatients();
+        return await patient.GetPatients(filter);
     }
 }

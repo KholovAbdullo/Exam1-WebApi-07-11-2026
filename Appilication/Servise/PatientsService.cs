@@ -1,6 +1,9 @@
 using System.Net;
+using Appilication.DTOs.Patients;
 using Appilication.Interfaces;
 using Appilication.Responses;
+using Application.Responses;
+using Domain.Filters;
 using Domain.Interfaces;
 using Domain.Models;
 
@@ -34,10 +37,23 @@ public class PatientsService(IPatientsRepository patientsRepository):IPatientsSe
         : new ApiResponse<Patients>(HttpStatusCode.NotFound, "Not Patient id!",res!);
     }
 
-    public async Task<ApiResponse<List<Patients>>> GetPatients()
+    public async Task<PagedResponse<List<GetPatientDto>>> GetPatients(PatientsFilter filter)
     {
-        var res = await patientsRepository1.GetPatients();
-        return new ApiResponse<List<Patients>>(HttpStatusCode.OK,"Patient!",res);
+        filter ??= new PatientsFilter();
+        filter.Page = Math.Max(1, filter.Page);
+        filter.PageSize = Math.Clamp(filter.PageSize, 1, 100);
+        var (patients, totalRecords) = await patientsRepository1.GetPatients(filter);
+        var patient = patients.Select(p=>new GetPatientDto
+        {
+            Id=p.Id,
+            FullName=p.FullName,
+            Phone=p.Phone,
+            BirthDate=p.birthdate,
+            IsActive=p.Isactive
+        }).ToList();
+
+        var totalPages = (int)Math.Ceiling(totalRecords / (double)filter.PageSize);
+        return new PagedResponse<List<GetPatientDto>>(HttpStatusCode.OK,"Patient!",patient,totalRecords,filter.Page,filter.PageSize,totalPages);
     }
 
     public async Task<ApiResponse<bool>> PatientPatchId(int id)

@@ -1,6 +1,9 @@
 using System.Net;
+using Appilication.DTOs.Doctors;
 using Appilication.Interfaces;
 using Appilication.Responses;
+using Application.Responses;
+using Domain.Filters;
 using Domain.Interfaces;
 using Domain.Models;
 
@@ -44,10 +47,22 @@ public class DoctorsService(IDoctorsRepository doctorsRepository) : IDoctorsServ
         : new ApiResponse<Doctors>(HttpStatusCode.NotFound, "Not Doctors id!",res!);
     }
 
-    public async Task<ApiResponse<List<Doctors>>> GetDoctors()
+    public async Task<PagedResponse<List<GetDoctorDto>>> GetDoctors(DoctorsFilter filter)
     {
-        var res = await doctorsService.GetDoctors();
-        return new ApiResponse<List<Doctors>>(HttpStatusCode.OK,"Doctors!",res);
+        filter ??= new DoctorsFilter();
+        filter.Page = Math.Max(1, filter.Page);
+        filter.PageSize = Math.Clamp(filter.PageSize, 1, 100);
+        var (doctors, totalRecords) = await doctorsService.GetDoctors(filter);
+        var doctor = doctors.Select(d=>new GetDoctorDto
+        {
+            Id=d.Id,
+            FullName=d.FullName,
+            Specialty=d.Specialty,
+            IsActive=d.Isactive,
+        }).ToList();
+
+        var totalPages = (int)Math.Ceiling(totalRecords / (double)filter.PageSize);
+        return new PagedResponse<List<GetDoctorDto>>(HttpStatusCode.OK,"Doctors!",doctor,totalRecords,filter.Page,filter.PageSize,totalPages);
     }
 
     public async Task<ApiResponse<bool>> UpdateDoctor(int id,Doctors doctors)

@@ -1,3 +1,4 @@
+using Domain.Filters;
 using Domain.Interfaces;
 using Domain.Models;
 using Infrastructure.Data;
@@ -51,9 +52,46 @@ public class DoctorsRepository(Database database) : IDoctorsRepository
         return res;
     }
 
-    public async Task<List<Doctors>> GetDoctors()
+    public async Task<(List<Doctors> doctors, int TotalCount)> GetDoctors(DoctorsFilter filter)
     {
-        return await database1.Doctors.ToListAsync();
+        IQueryable<Doctors> doctor = database1.Doctors.AsNoTracking();
+    
+        if (!string.IsNullOrWhiteSpace(filter.FullName))
+        {
+            doctor = doctor.Where(x => x.FullName.ToLower().Contains(filter.FullName.ToLower()));
+        }
+    
+        if (!string.IsNullOrWhiteSpace(filter.Specialty))
+        {
+            doctor = doctor.Where(x => x.Specialty.ToLower().Contains(filter.Specialty.ToLower()));
+        }
+    
+        if (filter.Isactive.HasValue)
+        {
+            doctor = doctor.Where(x => x.Isactive == filter.Isactive);
+        }
+    
+        if (filter.Hiredat.HasValue)
+        {
+            doctor = doctor.Where(x => x.Hiredat == filter.Hiredat);
+        }
+    
+        var totalRecords = await doctor.CountAsync();
+    
+        var offset = ((long)filter.Page - 1) * filter.PageSize;
+    
+        if (offset > int.MaxValue)
+        {
+            return (new List<Doctors>(), totalRecords);
+        }
+    
+        var pageDoctors = await doctor
+            .OrderBy(x => x.Id)
+            .Skip((int)offset)
+            .Take(filter.PageSize)
+            .ToListAsync();
+    
+        return (pageDoctors, totalRecords);
     }
 
     public async Task<bool> UpdateDoctor(int id,Doctors doctors)

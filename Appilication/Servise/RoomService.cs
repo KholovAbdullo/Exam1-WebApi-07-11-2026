@@ -1,6 +1,9 @@
 using System.Net;
+using Appilication.DTOs.Rooms;
 using Appilication.Interfaces;
 using Appilication.Responses;
+using Application.Responses;
+using Domain.Filters;
 using Domain.Interfaces;
 using Domain.Models;
 
@@ -33,10 +36,21 @@ public class RoomService(IRoomsRepository roomsRepository) : IRoomsService
         : new ApiResponse<Rooms>(HttpStatusCode.NotFound, "Not Room id!",res!);
     }
 
-    public async Task<ApiResponse<List<Rooms>>> GetRooms()
+    public async Task<PagedResponse<List<GetRoomDto>>> GetRooms(RoomsFilter filter)
     {
-        var res = await roomsRepository1.GetRooms();
-        return new ApiResponse<List<Rooms>>(HttpStatusCode.OK,"Rooms!",res);
+        filter ??= new RoomsFilter();
+        filter.Page = Math.Max(1, filter.Page);
+        filter.PageSize = Math.Clamp(filter.PageSize, 1, 100);
+        var (rooms, totalRecords) = await roomsRepository1.GetRooms(filter);
+        var room = rooms.Select(r=>new GetRoomDto
+        {
+            Id=r.Id,
+            Name=r.Name,
+            IsActive=r.Isactive
+        }).ToList();
+
+        var totalPages = (int)Math.Ceiling(totalRecords / (double)filter.PageSize);
+        return new PagedResponse<List<GetRoomDto>>(HttpStatusCode.OK,"Rooms!",room,totalRecords,filter.Page,filter.PageSize,totalPages);
     }
 
     public async Task<ApiResponse<bool>> RoomPatchId(int id)

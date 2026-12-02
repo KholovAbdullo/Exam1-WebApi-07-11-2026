@@ -1,0 +1,15 @@
+C:\Users\user\Desktop\Net1moh\Ado.Net\haftai4\Exam1\ConsoleApi\bin\Debug\net10.0\ConsoleApi.exe
+C:\Users\user\Desktop\Net1moh\Ado.Net\haftai4\Exam1\ConsoleApi\bin\Debug\net10.0\ConsoleApi.deps.json
+C:\Users\user\Desktop\Net1moh\Ado.Net\haftai4\Exam1\ConsoleApi\bin\Debug\net10.0\ConsoleApi.runtimeconfig.json
+C:\Users\user\Desktop\Net1moh\Ado.Net\haftai4\Exam1\ConsoleApi\bin\Debug\net10.0\ConsoleApi.dll
+C:\Users\user\Desktop\Net1moh\Ado.Net\haftai4\Exam1\ConsoleApi\bin\Debug\net10.0\ConsoleApi.pdb
+C:\Users\user\Desktop\Net1moh\Ado.Net\haftai4\Exam1\ConsoleApi\obj\Debug\net10.0\ConsoleApi.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\user\Desktop\Net1moh\Ado.Net\haftai4\Exam1\ConsoleApi\obj\Debug\net10.0\ConsoleApi.AssemblyInfoInputs.cache
+C:\Users\user\Desktop\Net1moh\Ado.Net\haftai4\Exam1\ConsoleApi\obj\Debug\net10.0\ConsoleApi.AssemblyInfo.cs
+C:\Users\user\Desktop\Net1moh\Ado.Net\haftai4\Exam1\ConsoleApi\obj\Debug\net10.0\ConsoleApi.csproj.CoreCompileInputs.cache
+C:\Users\user\Desktop\Net1moh\Ado.Net\haftai4\Exam1\ConsoleApi\obj\Debug\net10.0\ConsoleApi.sourcelink.json
+C:\Users\user\Desktop\Net1moh\Ado.Net\haftai4\Exam1\ConsoleApi\obj\Debug\net10.0\ConsoleApi.dll
+C:\Users\user\Desktop\Net1moh\Ado.Net\haftai4\Exam1\ConsoleApi\obj\Debug\net10.0\refint\ConsoleApi.dll
+C:\Users\user\Desktop\Net1moh\Ado.Net\haftai4\Exam1\ConsoleApi\obj\Debug\net10.0\ConsoleApi.pdb
+C:\Users\user\Desktop\Net1moh\Ado.Net\haftai4\Exam1\ConsoleApi\obj\Debug\net10.0\ConsoleApi.genruntimeconfig.cache
+C:\Users\user\Desktop\Net1moh\Ado.Net\haftai4\Exam1\ConsoleApi\obj\Debug\net10.0\ref\ConsoleApi.dll

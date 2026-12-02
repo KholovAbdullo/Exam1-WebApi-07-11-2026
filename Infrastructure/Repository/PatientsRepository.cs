@@ -1,4 +1,5 @@
 using Dapper;
+using Domain.Filters;
 using Domain.Interfaces;
 using Domain.Models;
 using Infrastructure.Data;
@@ -40,9 +41,51 @@ public class PatientsRepository(Database database):IPatientsRepository
         return res;
     }
 
-    public async Task<List<Patients>> GetPatients()
+    public async Task<(List<Patients> patients, int TotalCount)> GetPatients(PatientsFilter filter)
     {
-        return await database1.Patients.ToListAsync();
+        IQueryable<Patients> patient = database1.Patients.AsNoTracking();
+    
+        if (!string.IsNullOrWhiteSpace(filter.FullName))
+        {
+            patient = patient.Where(x => x.FullName.ToLower().Contains(filter.FullName.ToLower()));
+        }
+    
+        if (!string.IsNullOrWhiteSpace(filter.Phone))
+        {
+            patient = patient.Where(x => x.Phone.Contains(filter.Phone));
+        }
+    
+        if (filter.birthdate.HasValue)
+        {
+            patient = patient.Where(x => x.birthdate == filter.birthdate);
+        }
+    
+        if (filter.Isactive.HasValue)
+        {
+            patient = patient.Where(x => x.Isactive == filter.Isactive);
+        }
+    
+        if (filter.Createdat.HasValue)
+        {
+            patient = patient.Where(x => x.Createdat.Date == filter.Createdat.Value.Date);
+        }
+    
+        var totalRecords = await patient.CountAsync();
+    
+        var offset = ((long)filter.Page - 1) * filter.PageSize;
+    
+        if (offset > int.MaxValue)
+        {
+            return (new List<Patients>(), totalRecords);
+        }
+    
+        var pagePatients = await patient
+            .OrderBy(x => x.Id)
+            .Skip((int)offset)
+            .Take(filter.PageSize)
+            .ToListAsync();
+    
+        return (pagePatients, totalRecords);
     }
 
     public async Task<bool> PatientPatchId(int id)

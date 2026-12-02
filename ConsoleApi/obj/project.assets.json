@@ -13,11 +13,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\user\\Desktop\\Exam1\\ConsoleApi\\ConsoleApi.csproj",
+      "projectUniqueName": "C:\\Users\\user\\Desktop\\Net1moh\\Ado.Net\\haftai4\\Exam1\\ConsoleApi\\ConsoleApi.csproj",
       "projectName": "ConsoleApi",
-      "projectPath": "C:\\Users\\user\\Desktop\\Exam1\\ConsoleApi\\ConsoleApi.csproj",
+      "projectPath": "C:\\Users\\user\\Desktop\\Net1moh\\Ado.Net\\haftai4\\Exam1\\ConsoleApi\\ConsoleApi.csproj",
       "packagesPath": "C:\\Users\\user\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\user\\Desktop\\Exam1\\ConsoleApi\\obj\\",
+      "outputPath": "C:\\Users\\user\\Desktop\\Net1moh\\Ado.Net\\haftai4\\Exam1\\ConsoleApi\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\user\\AppData\\Roaming\\NuGet\\NuGet.Config"
